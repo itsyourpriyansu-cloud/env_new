@@ -1,0 +1,1 @@
+[data-nav-item]{place-items:center;display:inline-grid}[data-nav-item]>*,[data-nav-item]:after{grid-area:1/1}[data-nav-item]:after{content:attr(data-nav-label);font-weight:var(--font-weight-semibold);white-space:nowrap;visibility:hidden;pointer-events:none;height:0}

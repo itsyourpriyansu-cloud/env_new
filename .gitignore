@@ -1,0 +1,7 @@
+node_modules
+dist
+.vercel
+# Licensed third-party fonts (unused by the site): keep them out of git and deploys.
+public/fonts/
+# Local Claude Code tooling.
+.claude/

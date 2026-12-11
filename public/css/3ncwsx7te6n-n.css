@@ -1,0 +1,1 @@
+.article-body :is(h2,h3){font-weight:600}.article-body :is(h2,h3):not(:first-child){margin-top:2rem}.article-body h2{font-size:var(--text-h4);line-height:var(--text-h4--line-height);letter-spacing:var(--text-h4--letter-spacing)}.article-body h3{font-size:var(--text-h5);line-height:var(--text-h5--line-height);letter-spacing:var(--text-h5--letter-spacing)}

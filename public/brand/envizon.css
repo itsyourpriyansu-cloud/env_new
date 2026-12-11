@@ -1,0 +1,185 @@
+/* Envizon brand layer.
+   Linked last in every page's <head> (vite.config.js), so it wins over the base CSS by
+   source order. It overrides tokens and font roles. */
+
+/* Fonts (both SIL Open Font Licence, self-hosted) ------------------------------------------ */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url(/brand/fonts/bricolage-grotesque-var-latin.woff2) format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url(/brand/fonts/montserrat-var-latin.woff2) format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Arial tuned to Montserrat's metrics, so body text doesn't jump when the real font swaps in. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local(Arial);
+  ascent-override: 85.79%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
+  size-adjust: 112.83%;
+}
+
+/* Tokens --------------------------------------------------------------------------------- */
+/* html:root outranks both :root and the html.z2O8Na_variable class that sets --font-matter. */
+html:root {
+  --font-matter: "Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand accent: env.in yellow #fec032 replaces magenta #ff0090, step for step. */
+  --color-brand-magenta: #fec032;
+  --color-brand-pink: #fec032;
+  --color-magenta-25: #fffcf3;
+  --color-magenta-50: #fff8e6;
+  --color-magenta-75: #fff3d1;
+  --color-magenta-100: #ffecb8;
+  --color-magenta-200: #ffdf8a;
+  --color-magenta-300: #ffd463;
+  --color-magenta-400: #fec944;
+  --color-magenta-500: #fec032;
+  --color-magenta-600: #e9a91a;
+  --color-magenta-700: #c48a0e;
+  --color-magenta-800: #96680a;
+  --color-magenta-900: #694806;
+  --color-magenta-950: #3f2b03;
+
+  /* Warm greys rebuilt around env.in paper #efece7, tile #e6e2db, tile-dark #2a2a27, ink #20201e. */
+  --color-surface-cream: #efece7;
+  --color-base-dark: #20201e;
+  --color-neutral-25: #f5f3ef;
+  --color-neutral-50: #efece7;
+  --color-neutral-75: #e9e5df;
+  --color-neutral-100: #e6e2db;
+  --color-neutral-200: #dbd7d0;
+  --color-neutral-300: #cdc9c2;
+  --color-neutral-400: #a09c96;
+  --color-neutral-500: #75726d;
+  --color-neutral-600: #565450;
+  --color-neutral-700: #403e3b;
+  --color-neutral-800: #2a2a27;
+  --color-neutral-900: #232321;
+  --color-neutral-950: #20201e;
+
+  /* env.in rhythm */
+  --evz-ease: cubic-bezier(.32, .72, 0, 1);
+  --evz-ls-display: -.03em;
+  --evz-ls-heading: -.01em;
+  --evz-ls-label: .2em;
+  --evz-ls-eyebrow: .3em;
+}
+
+/* Themes: same selectors as the captured file, so source order decides.
+   Contrast rule: yellow is never text on a light background (about 1.6:1). On light themes,
+   links use ink and the accent is a fill; on dark, yellow text is fine (about 11:1). */
+:is(:root,[data-theme=white],:root:has([data-initial-theme=white]:not([style*="display: none"]))) {
+  --theme-bg: #fff; --theme-on-base: #f5f3ef; --theme-text-primary: #20201e; --theme-text-secondary: #5f5c57;
+  --theme-text-inverse: #fff; --theme-cta: #fec032; --theme-link: #20201e; --theme-btn-hover: #fec032; --theme-btn-active: #403e3b;
+}
+:is([data-theme=subtle],:root:has([data-initial-theme=subtle]:not([style*="display: none"]))) {
+  --theme-bg: #f5f3ef; --theme-on-base: #fff; --theme-text-primary: #20201e; --theme-text-secondary: #5f5c57;
+  --theme-text-inverse: #fff; --theme-cta: #fec032; --theme-link: #20201e; --theme-btn-hover: #fec032; --theme-btn-active: #403e3b;
+}
+:is([data-theme=normal],:root:has([data-initial-theme=normal]:not([style*="display: none"]))) {
+  --theme-bg: #efece7; --theme-on-base: #fff; --theme-text-primary: #20201e; --theme-text-secondary: #5f5c57;
+  --theme-text-inverse: #fff; --theme-cta: #fec032; --theme-link: #20201e; --theme-btn-hover: #fec032; --theme-btn-active: #403e3b;
+}
+:is([data-theme=deep],:root:has([data-initial-theme=deep]:not([style*="display: none"]))) {
+  --theme-bg: #e6e2db; --theme-on-base: #fff; --theme-text-primary: #20201e; --theme-text-secondary: #5f5c57;
+  --theme-text-inverse: #fff; --theme-cta: #fec032; --theme-link: #20201e; --theme-btn-hover: #fec032; --theme-btn-active: #403e3b;
+}
+:is([data-theme=dark],:root:has([data-initial-theme=dark]:not([style*="display: none"]))) {
+  --theme-bg: #20201e; --theme-on-base: #f5f3ef; --theme-text-primary: #efece7; --theme-text-secondary: #cdc9c2;
+  --theme-text-inverse: #20201e; --theme-cta: #fec032; --theme-link: #fec032; --theme-btn-hover: #20201e; --theme-btn-active: #dbd7d0;
+}
+
+/* Accent used as TEXT. The captured markup colours text with the accent (text-(--theme-cta),
+   text-brand-magenta, text-magenta-600), which as yellow measured 1.4-1.6:1 on light sections.
+   Light themes: ink text with a yellow marker underline (underlines paint beneath the glyphs).
+   Dark theme: plain yellow. */
+:root, [data-theme=white], [data-theme=subtle], [data-theme=normal], [data-theme=deep] {
+  --evz-accent-text: #20201e; --evz-accent-mark: #fec032;
+}
+[data-theme=dark] { --evz-accent-text: #fec032; --evz-accent-mark: transparent; }
+/* Logos and marks carry an inline style="color:var(--color-brand-magenta)" (88 on the captured
+   pages). Inline styles need !important to override. They are graphics, so no marker. */
+[style="color:var(--color-brand-magenta)"] { color: var(--evz-accent-text) !important; }
+.text-\(--theme-cta\), .text-brand-magenta, .text-brand-pink, .text-magenta-600, .text-\[\#FF0090\] {
+  color: var(--evz-accent-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--evz-accent-mark);
+  text-decoration-thickness: .32em;
+  text-underline-offset: -.18em;
+  text-decoration-skip-ink: none;
+}
+.focus-visible\:ring-magenta-400\/70:focus-visible { --tw-ring-color: #fec944b3; }
+
+/* Font roles: Bricolage for headings, display, nav and buttons (plan §8.6); Montserrat (body) for everything else. */
+h1, h2, h3, h4, h5, h6,
+[class*="text-h1"], [class*="text-h2"], [class*="text-h3"], [class*="text-h4"], [class*="text-h5"], [class*="text-h6"],
+[class*="text-display"], [class*="28.5vw"], .tracking-display, .transition__label,
+header a, header button, a.rounded-full, button.rounded-full, [data-btn-hover], .contact-form__submit {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+/* Light links keep an accent underline, so ink links still read as links. */
+.text-\(--theme-link\) { text-decoration-color: var(--theme-cta); }
+
+/* Theme buttons fill with yellow on hover in light sections: switch the label to ink (light-on-yellow was ~1.6:1). */
+[data-btn-hover][data-btn-color=theme]:hover { color: var(--color-neutral-950); transition: color .7s var(--evz-ease); }
+[data-theme=dark] [data-btn-hover][data-btn-color=theme]:hover { color: var(--color-neutral-0); }
+/* Solid yellow buttons (data-btn-color=magenta): ink label at rest; hover circle is ink, so the label flips to paper. */
+.bg-brand-magenta.text-neutral-0 { color: var(--color-neutral-950); transition: color .7s var(--evz-ease); }
+.bg-brand-magenta.text-neutral-0:hover { color: var(--color-neutral-50); }
+
+/* Text wordmark in place of the logo file (plan §8.4), sized to the old SVG's box (h-7.5). */
+.evz-wordmark { display: inline-flex; align-items: center; font: 800 1.7rem/1 var(--font-display); letter-spacing: -.04em; white-space: nowrap; }
+/* Light cards inside dark sections (e.g. the stacking service cards): accent text goes back to ink + marker. */
+.bg-neutral-0, .bg-neutral-25, .bg-neutral-50, .bg-surface-cream { --evz-accent-text: #20201e; --evz-accent-mark: #fec032; }
+
+/* Feature-pill cards set data-theme=dark but their buttons inherited the light section's ink. */
+[data-feature-pills-init] { color: var(--theme-text-primary); }
+
+/* Nav hides on scroll down, returns on scroll up (theme-scroll.js toggles data-nav-hidden). */
+[data-site-nav] { transition: translate .6s var(--evz-ease); }
+[data-site-nav][data-nav-hidden] { translate: 0 -100%; }
+.progressive-blur.is--top { transition: translate .6s var(--evz-ease), opacity .6s var(--evz-ease); }
+html.nav-hidden .progressive-blur.is--top { translate: 0 -100%; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { [data-site-nav], .progressive-blur.is--top { transition: none; } }
+
+/* Home second section (UX audit): balanced padding, fluid heading that fits 375px, yellow marker on the
+   rotating word, and a supporting line + CTA under the headline. */
+section.evz-statement { padding-block: clamp(4.5rem, 9vw, 7rem); row-gap: clamp(2rem, 4vw, 3rem); }
+.evz-statement h2 { font-size: min(var(--text-display-l), 14.5vw); }
+.evz-statement [data-rotating-words] { box-shadow: inset 0 -.14em 0 var(--evz-accent-mark, #fec032); }
+.evz-statement__aside { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; max-width: 34rem; }
+.evz-statement__lede { margin: 0; font: 500 clamp(1.125rem, 1.6vw, 1.375rem)/1.4 var(--font-body); color: var(--theme-text-secondary); }
+
+/* Second section hover: a colour sweep runs through the headline, line by line. At rest the gradient
+   shows only its ink stop, so the text reads as plain ink. */
+.evz-statement h2 .rotating-line > span:not([data-rotating-words]),
+.evz-statement .rotating-text__word {
+  background: linear-gradient(100deg, var(--theme-text-primary) 0 42%, #f0a500 52%, #ff6a3d 62%, #f0457d 72%, #8b5cf6 82%, #1fa99a 92%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position 1.4s var(--evz-ease);
+}
+.evz-statement h2:hover .rotating-line > span:not([data-rotating-words]),
+.evz-statement h2:hover .rotating-text__word { background-position: 100% 0; }
+.evz-statement h2 .rotating-line-mask:nth-child(2) span { transition-delay: .08s; }
+.evz-statement h2 .rotating-line-mask:nth-child(3) span { transition-delay: .16s; }
+.evz-statement h2 .rotating-line-mask:nth-child(4) span { transition-delay: .24s; }
+@media (prefers-reduced-motion: reduce) { .evz-statement h2 span { transition: none !important; } }
+
+/* Client walls: Envizon client names set as type. */
+.evz-client { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 0 .75rem; text-align: center;
+  font: 800 clamp(1.35rem, 2.6vw, 2.25rem)/1.05 var(--font-display); letter-spacing: -.035em; color: var(--theme-text-primary); }
+.logo-wall__logo-target:has(> .evz-client) { width: 100%; max-width: none; }
+
+/* Footer sign-off "Stay curious." (Home): scale with the viewport on phones so "curious." never clips. */
+@media (max-width: 767px) { footer[data-footer-parallax-inner] p.text-display-2xl { font-size: 21vw; } }
